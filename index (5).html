@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>document.documentElement.className+=' js';</script>
+<title>loopox — Outgrown kids' clothes &amp; toys, cleared in one easy loop</title>
+<meta name="description" content="loopox makes it effortless for busy parents to donate, pass on, or responsibly recycle children's outgrown clothes and toys. One box, one pickup — no washing, no listing, no photographing." />
+
+<!-- Open Graph -->
+<meta property="og:title" content="loopox — Outgrown kids' clothes & toys, cleared in one easy loop" />
+<meta property="og:description" content="One box, one pickup. Donate, pass on to the next kid, or responsibly recycle your kids' outgrown clothes and toys — without the hassle." />
+<meta property="og:type" content="website" />
+
+<!-- Fonts: Poppins (display) · Nunito (body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================================
+     loopox — brand tokens
+     Soft Teal #B8D8D8 · Warm Cream #FFF6E8 · Coral #FFBFA3
+     Logo orange #E46C48 · dark plum-brown #302430 · Type: Poppins / Nunito / Kaushan Script
+     ============================================================ */
+  :root{
+    --cream:#FFF6E8;
+    --cream-deep:#FBEAD2;
+    --teal:#B8D8D8;
+    --teal-ink:#2E6E68;
+    --coral:#FFBFA3;
+    --coral-deep:#FF8A63;
+    --orange:#E46C48;      /* logo "ox" — primary point color */
+    --orange-deep:#D2552F;
+    --plum:#302430;        /* logo "loop" / footer dark brown — point color */
+    --red:#E46C48;         /* alias kept for existing rules → now orange */
+    --red-dark:#D2552F;
+    --ink:#2C2420;
+    --ink-soft:#6B5E54;
+    --white:#FFFFFF;
+    --radius-lg:28px;
+    --radius:20px;
+    --radius-sm:14px;
+    --shadow:0 18px 40px -22px rgba(44,36,32,.45);
+    --shadow-soft:0 10px 26px -18px rgba(44,36,32,.35);
+    --maxw:1160px;
+    --font-display:'Poppins',system-ui,sans-serif;
+    --font-body:'Nunito',system-ui,sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:var(--font-display);line-height:1.12;margin:0;letter-spacing:-.01em;}
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-family:var(--font-display);
+    font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--teal-ink);display:inline-flex;align-items:center;gap:.5rem;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;border-radius:2px;background:var(--coral-deep);}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:.55rem;
+    font-family:var(--font-display);font-weight:700;font-size:1rem;
+    padding:.95rem 1.6rem;border-radius:999px;border:2px solid transparent;
+    cursor:pointer;transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .btn-primary{background:var(--orange);color:var(--plum);box-shadow:0 14px 26px -14px rgba(228,108,72,.7);}
+  .btn-primary:hover{background:var(--orange-deep);color:#fff;transform:translateY(-2px);}
+  .btn-ghost{background:#fff;color:var(--ink);border-color:rgba(44,36,32,.14);}
+  .btn-ghost:hover{border-color:var(--teal-ink);color:var(--teal-ink);transform:translateY(-2px);}
+  .btn .arrow{transition:transform .18s ease;}
+  .btn:hover .arrow{transform:translateX(3px);}
+
+  /* ============================================================ HEADER */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,246,232,.82);backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(44,36,32,.06);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px;}
+  /* ---- LOGO ---- */
+  .brand{display:flex;align-items:center;}
+  .brand img{height:42px;width:auto;}
+  .nav-links{display:flex;gap:2rem;font-weight:700;color:var(--ink-soft);font-size:.96rem;}
+  .nav-links a:hover{color:var(--orange-deep);}
+  .nav-cta{display:flex;align-items:center;gap:1rem;}
+  .nav .btn{padding:.7rem 1.25rem;font-size:.92rem;}
+  .menu-toggle{display:none;}
+
+  /* ============================================================ HERO */
+  .hero{position:relative;padding:64px 0 84px;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;}
+  .hero h1{font-size:clamp(2.4rem,5vw,3.75rem);font-weight:800;color:var(--ink);}
+  .hero h1 .loop{
+    font-family:'Kaushan Script',cursive;font-weight:400;
+    color:var(--orange);position:relative;white-space:nowrap;
+    padding:0 .08em;font-size:1.04em;
+  }
+  .hero h1 .loop svg{position:absolute;left:-4%;bottom:-14px;width:108%;height:auto;}
+  .hero .lede{font-size:1.18rem;color:var(--ink-soft);margin-top:1.4rem;max-width:34ch;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem;}
+  .trust{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:2.2rem;}
+  .trust span{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:.92rem;color:var(--ink-soft);}
+  .trust svg{flex:none;}
+
+  /* hero illustration */
+  .hero-art{position:relative;}
+  .art-card{
+    background:#fff;border-radius:var(--radius-lg);padding:30px;box-shadow:var(--shadow);
+    position:relative;
+  }
+  .chip{
+    position:absolute;background:#fff;border-radius:999px;padding:.55rem 1rem;
+    font-family:var(--font-display);font-weight:700;font-size:.86rem;display:flex;align-items:center;gap:.45rem;
+    box-shadow:var(--shadow-soft);
+  }
+  .chip.a{top:-18px;left:-14px;color:var(--teal-ink);}
+  .chip.b{top:38%;right:-26px;color:var(--red);}
+  .chip.c{bottom:-18px;left:20%;color:#C77A1A;}
+  .chip .dot{width:9px;height:9px;border-radius:50%;}
+
+  /* ============================================================ section base */
+  section{padding:84px 0;}
+  .section-head{max-width:680px;margin:0 auto;text-align:center;}
+  .section-head h2{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:800;margin-top:.9rem;}
+  .section-head p{color:var(--ink-soft);font-size:1.1rem;margin-top:.9rem;}
+  .center{text-align:center;}
+
+  /* card grids */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:54px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:54px;}
+  .card{
+    background:#fff;border-radius:var(--radius);padding:30px;box-shadow:var(--shadow-soft);
+    border:1px solid rgba(44,36,32,.04);
+  }
+  .card h3{font-size:1.22rem;font-weight:700;margin-top:1.1rem;}
+  .card p{color:var(--ink-soft);margin-top:.55rem;font-size:1rem;}
+  .ico{
+    width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  }
+  .ico.teal{background:rgba(184,216,216,.45);color:var(--teal-ink);}
+  .ico.coral{background:rgba(255,191,163,.45);color:var(--coral-deep);}
+  .ico.cream{background:var(--cream-deep);color:#C77A1A;}
+
+  /* problem section bg */
+  .band-cream{background:linear-gradient(180deg,#fff 0%, var(--cream) 100%);}
+  .pull-quote{
+    margin:56px auto 0;max-width:760px;text-align:center;
+    font-family:var(--font-display);font-weight:600;font-size:1.4rem;line-height:1.4;color:var(--ink);
+  }
+  .pull-quote .q{color:var(--coral-deep);}
+
+  /* solution band (teal) */
+  .band-teal{background:var(--teal);}
+  .band-teal .section-head p,.band-teal .card p{color:#3c5b58;}
+  .tagpill{
+    display:inline-block;margin-top:1.1rem;font-family:var(--font-display);font-weight:700;
+    font-size:.8rem;letter-spacing:.04em;color:var(--teal-ink);
+    background:rgba(255,255,255,.7);padding:.32rem .85rem;border-radius:999px;
+  }
+
+  /* ---------- how it works (the loop) ---------- */
+  .steps{position:relative;margin-top:60px;}
+  .steps-row{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative;z-index:2;}
+  .step{
+    background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow-soft);
+    position:relative;border:1px solid rgba(44,36,32,.04);
+  }
+  .step .num{
+    width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-display);font-weight:800;color:#fff;font-size:1.05rem;
+  }
+  .step:nth-child(1) .num{background:var(--coral-deep);}
+  .step:nth-child(2) .num{background:var(--teal-ink);}
+  .step:nth-child(3) .num{background:#E0A12B;}
+  .step:nth-child(4) .num{background:var(--red);}
+  .step h3{font-size:1.12rem;margin-top:1rem;font-weight:700;}
+  .step p{color:var(--ink-soft);margin-top:.5rem;font-size:.98rem;}
+  .step .optional{
+    display:inline-block;font-family:var(--font-display);font-weight:700;font-size:.7rem;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--orange-deep);
+    background:rgba(228,108,72,.12);padding:.2rem .55rem;border-radius:999px;margin-bottom:.4rem;
+  }
+  /* looping connector behind steps */
+  .loop-line{position:absolute;left:0;right:0;top:30px;height:60px;z-index:1;pointer-events:none;}
+  .loop-line svg{width:100%;height:100%;overflow:visible;}
+  .loop-line path{
+    stroke:var(--orange);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:6 10;
+    opacity:.55;
+  }
+
+  /* ---------- why it matters ---------- */
+  .band-soft{background:linear-gradient(180deg,var(--cream) 0%, #fff 100%);}
+
+  /* ---------- about us ---------- */
+  .about{background:linear-gradient(135deg,#FFB3A7 0%, #FF9D90 100%);color:#2b1714;}
+  .about .wrap{max-width:920px;}
+  .about .eyebrow{color:#7a241c;}
+  .about .eyebrow::before{background:#7a241c;}
+  .about h2{font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:800;margin-top:1rem;}
+  .about-body{margin-top:1.6rem;display:flex;flex-direction:column;gap:1.1rem;font-size:1.12rem;}
+  .about-body em{font-style:italic;color:#3a201c;}
+  .about-body .strong{font-weight:800;font-family:var(--font-display);font-size:1.18rem;line-height:1.45;}
+
+  /* ---------- CTA / stay in the loop ---------- */
+  .cta{padding:96px 0;background:radial-gradient(120% 140% at 50% 0%, #fff 0%, var(--cream) 60%);}
+  .cta-card{
+    max-width:880px;margin:0 auto;text-align:center;
+    background:#fff;border-radius:36px;padding:60px 44px;box-shadow:var(--shadow);
+    border:1px solid rgba(44,36,32,.05);position:relative;overflow:hidden;
+  }
+  .cta-card::before{content:"";position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;border-radius:50%;background:rgba(184,216,216,.35);}
+  .cta-card::after{content:"";position:absolute;inset:-50px auto auto -40px;width:180px;height:180px;border-radius:50%;background:rgba(255,191,163,.4);}
+  .cta-card>*{position:relative;z-index:1;}
+  .cta-card h2{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;}
+  .cta-card .lede{color:var(--ink-soft);font-size:1.15rem;margin:1.1rem auto 0;max-width:52ch;}
+  .cta-perks{display:flex;flex-wrap:wrap;justify-content:center;gap:1.4rem;margin-top:1.8rem;}
+  .cta-perks span{display:flex;align-items:center;gap:.5rem;font-weight:700;color:var(--ink-soft);font-size:.96rem;}
+  .cta-card .btn{margin-top:2rem;font-size:1.08rem;padding:1.05rem 2rem;}
+  .cta-note{margin-top:1rem;font-size:.9rem;color:var(--ink-soft);}
+
+  /* ============================================================ FOOTER */
+  footer.site{background:var(--plum);color:#EBE2D8;padding:64px 0 36px;}
+  .foot-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;}
+  .foot-brand .logo-chip{background:var(--cream);border-radius:18px;padding:16px 20px;display:inline-block;}
+  .foot-brand .logo-chip img{height:62px;width:auto;}
+  .foot-brand p{color:#b6a99c;margin-top:1rem;max-width:34ch;font-size:.98rem;}
+  .support{display:flex;flex-direction:column;gap:.9rem;}
+  .support .label{font-family:var(--font-display);font-weight:700;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#9a8d80;}
+  .support-logos{display:flex;align-items:center;gap:22px;background:#fff;border-radius:16px;padding:14px 20px;}
+  .support-logos img{height:34px;width:auto;object-fit:contain;}
+  .support-logos .ph{
+    font-family:var(--font-display);font-weight:800;color:var(--ink);font-size:1rem;
+    display:flex;align-items:center;height:34px;letter-spacing:-.01em;
+  }
+  .foot-bottom{
+    display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+    margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);
+    color:#9a8d80;font-size:.9rem;
+  }
+  .foot-bottom a{color:#cabfb3;font-weight:700;}
+  .foot-bottom a:hover{color:#fff;}
+  .foot-links{display:flex;gap:24px;}
+
+  /* ============================================================ reveal anim */
+  .reveal{transition:opacity .6s ease, transform .6s ease;}
+  .js .reveal{opacity:0;transform:translateY(22px);}
+  .js .reveal.in{opacity:1;transform:none;}
+
+  /* ============================================================ responsive */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:40px;}
+    .hero-art{order:-1;max-width:440px;margin:0 auto;}
+    .grid-3{grid-template-columns:1fr;}
+    .grid-4{grid-template-columns:1fr 1fr;}
+    .steps-row{grid-template-columns:1fr 1fr;}
+    .loop-line{display:none;}
+    .nav-links{display:none;}
+  }
+  @media (max-width:560px){
+    section{padding:64px 0;}
+    .grid-4,.steps-row{grid-template-columns:1fr;}
+    .nav-cta .btn-text{display:none;}
+    .foot-bottom{flex-direction:column;align-items:flex-start;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto!important;}
+    .js .reveal{opacity:1;transform:none;}
+    .btn,.btn:hover{transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================ HEADER ============================ -->
+<header class="site" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="loopox home">
+      <img src="logo-mark.png" alt="loopox" />
+    </a>
+    <nav class="nav-links">
+      <a href="#problem">The problem</a>
+      <a href="#how">How it works</a>
+      <a href="#why">Why it matters</a>
+      <a href="#about">About us</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary" data-cta href="#loop">Stay in the loop <span class="arrow">→</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">Stay in the loop · rolling out batch by batch</span>
+      <h1 style="margin-top:1.2rem;">
+        Outgrown kids' clothes &amp; toys pile up fast. We make it easy to close the
+        <span class="loop">loop
+          <svg viewBox="0 0 220 40" fill="none" aria-hidden="true">
+            <path d="M6 26 C 50 6, 170 6, 214 24" stroke="#E46C48" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </span>.
+      </h1>
+      <p class="lede">One box, one pickup, three good homes — donate, pass it on to the next kid, or responsibly recycle. No boxes by the door for months. No listing. No photographing. No guilt.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" data-cta href="#loop">Stay in the loop <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+
+      <div class="trust">
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#B8D8D8"/><path d="M8 12.5l2.5 2.5L16 9" stroke="#2E6E68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Always free to join</span>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#FFBFA3"/><path d="M8 12.5l2.5 2.5L16 9" stroke="#FF8A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> First in line for the next batch</span>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#FBEAD2"/><path d="M8 12.5l2.5 2.5L16 9" stroke="#C77A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Members-only perks</span>
+      </div>
+    </div>
+
+    <!-- friendly illustration: a box of folded clothes -->
+    <div class="hero-art reveal">
+      <div class="art-card">
+        <svg viewBox="0 0 360 300" width="100%" role="img" aria-label="A box of neatly folded children's clothes">
+          <!-- back wall soft -->
+          <rect x="0" y="0" width="360" height="300" rx="20" fill="#FFF6E8"/>
+          <!-- box -->
+          <path d="M60 150 L300 150 L286 268 Q284 280 272 280 L88 280 Q76 280 74 268 Z" fill="#E7B98C"/>
+          <path d="M60 150 L300 150 L300 128 L60 128 Z" fill="#F0CCA4"/>
+          <path d="M60 150 L60 128 L40 138 L40 162 Z" fill="#D9A877"/>
+          <!-- open flaps -->
+          <path d="M60 128 L180 128 L150 96 L40 110 Z" fill="#F4D9B7"/>
+          <path d="M300 128 L180 128 L210 96 L320 110 Z" fill="#F4D9B7"/>
+          <!-- folded clothes -->
+          <rect x="92" y="120" width="80" height="28" rx="8" fill="#B8D8D8"/>
+          <rect x="100" y="100" width="64" height="26" rx="8" fill="#FFBFA3"/>
+          <rect x="188" y="118" width="84" height="30" rx="8" fill="#E46C48"/>
+          <rect x="196" y="98" width="68" height="26" rx="8" fill="#9FC9C7"/>
+          <!-- a toy ball + block peeking out -->
+          <circle cx="232" cy="86" r="15" fill="#FFBFA3" stroke="#E46C48" stroke-width="2.5"/>
+          <path d="M218 86h28M232 72v28" stroke="#E46C48" stroke-width="2"/>
+          <rect x="120" y="86" width="26" height="26" rx="5" fill="#B8D8D8" transform="rotate(-12 133 99)"/>
+          <text x="133" y="104" font-family="Poppins,sans-serif" font-size="15" font-weight="800" fill="#2E6E68" text-anchor="middle" transform="rotate(-12 133 99)">A</text>
+          <!-- little tee on top -->
+          <path d="M150 64 q14 -16 30 0 l16 10 -10 14 -6 -4 v22 h-40 v-22 l-6 4 -10 -14 Z" fill="#fff" stroke="#E7D9C6" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="chip a"><span class="dot" style="background:#2E6E68"></span> Pickup booked</div>
+      <div class="chip b"><span class="dot" style="background:#E46C48"></span> Next kid found 🧒</div>
+      <div class="chip c"><span class="dot" style="background:#C77A1A"></span> Donated 💚</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PROBLEM ============================ -->
+<section id="problem" class="band-cream">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The problem</span>
+      <h2>You love your kids. The clothes &amp; toys pile, not so much.</h2>
+      <p>Three small frustrations that quietly add up to a big one.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal">
+        <div class="ico coral">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 8l9 5 9-5M12 13v8" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Outgrown items pile up</h3>
+        <p>Drawers and toy boxes overflow every season. Boxes wait by the door for the day you finally find time.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico teal">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Too much effort to clear them</h3>
+        <p>Sorting, listing, photographing, driving across town — clearing out kids' clothes is its own part-time job.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico cream">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M9 18h6M10 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 3a6 6 0 00-4 10c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a6 6 0 00-4-10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Clutter and mental load</h3>
+        <p>It's not just stuff. It's the low hum of "I should deal with that" — every single day.</p>
+      </div>
+    </div>
+    <p class="pull-quote reveal"><span class="q">“</span>Every parent we spoke to has a corner, a box, or a basket of outgrown clothes and toys they don't know what to do with — and no time to figure it out.<span class="q">”</span></p>
+  </div>
+</section>
+
+<!-- ============================ SOLUTION ============================ -->
+<section id="solution" class="band-teal">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our solution</span>
+      <h2>One pickup. Three good homes. Zero hassle.</h2>
+      <p>We built loopox to do the thinking, sorting and routing for you.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal">
+        <div class="ico teal">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="3" stroke="currentColor" stroke-width="2"/><path d="M4 9h16" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <h3>One calm platform</h3>
+        <p>Skip the apps, the listings, and the drop-off runs. Everything lives in one place.</p>
+        <span class="tagpill">One place</span>
+      </div>
+      <div class="card reveal">
+        <div class="ico coral">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 16V8a2 2 0 012-2h9l5 5v5a2 2 0 01-2 2H6a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="18" r="1.6" fill="currentColor"/></svg>
+        </div>
+        <h3>One pickup process</h3>
+        <p>Pack a box, book a slot. We collect from your door — no sorting required from you.</p>
+        <span class="tagpill">One pickup</span>
+      </div>
+      <div class="card reveal">
+        <div class="ico cream">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 12v8h16v-8" stroke="currentColor" stroke-width="2"/><rect x="3" y="8" width="18" height="4" rx="1.5" stroke="currentColor" stroke-width="2"/><path d="M12 8V5m0 0a2 2 0 10-2-2c0 1.5 2 2 2 2zm0 0a2 2 0 112-2c0 1.5-2 2-2 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Three good homes</h3>
+        <p>Donate, pass it on to the next kid, or have it responsibly recycled. You pick what fits.</p>
+        <span class="tagpill">Your choice</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ HOW IT WORKS ============================ -->
+<section id="how">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Four steps. That's the whole loop.</h2>
+      <p>Designed so the only thing you have to do is fill the box.</p>
+    </div>
+
+    <div class="steps">
+      <div class="loop-line" aria-hidden="true">
+        <svg viewBox="0 0 1000 60" preserveAspectRatio="none">
+          <path d="M120 30 H 300 M380 30 H 560 M640 30 H 820"/>
+        </svg>
+      </div>
+      <div class="steps-row">
+        <div class="step reveal">
+          <div class="num">1</div>
+          <h3>Pack a box</h3>
+          <p>Throw outgrown clothes and toys into any box. No washing, no sorting, no listing, no photographing.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">2</div>
+          <h3>Book a pickup</h3>
+          <p>Pick a slot that works for you. We come to your door.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">3</div>
+          <h3>We sort &amp; route — you get the update</h3>
+          <p>Each item finds its next kid, a donation, or responsible recycling. You see exactly where everything went.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">4</div>
+          <span class="optional">Optional</span>
+          <h3>Get a Surprise Box</h3>
+          <p>A subscription eco-box of second-hand clothes and toys, hand-picked to fit your child's current stage.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ WHY IT MATTERS ============================ -->
+<section id="why" class="band-soft">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why it matters</span>
+      <h2>Small piles, big difference.</h2>
+      <p>Clearing outgrown clothes and toys the right way is good for your home, your week, and the planet.</p>
+    </div>
+    <div class="grid-4">
+      <div class="card reveal">
+        <div class="ico teal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 21V9l7-5 7 5v12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <h3>Less clutter</h3>
+        <p>Reclaim shelves, drawers and the corner of your bedroom.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico coral"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Less time</h3>
+        <p>Hours back every season — spend them somewhere that matters.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico cream"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 21c-4-2-7-5-7-9a4 4 0 017-2.6A4 4 0 0119 12c0 4-3 7-7 9z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <h3>More second lives</h3>
+        <p>Every item gets the chance to find its next kid instead of sitting unused.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico teal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 21c5-2 8-6 8-11V5l-8-2-8 2v5c0 5 3 9 8 11z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 12.5l1.8 1.8 3.5-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>More responsible handling</h3>
+        <p>What can't be reused is recycled — never sent to landfill.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ABOUT US ============================ -->
+<section id="about" class="about">
+  <div class="wrap reveal">
+    <span class="eyebrow">About us</span>
+    <h2>“It started with six boxes in a basement and one simple question: Why does selling second-hand children's stuff take more effort than buying it?”</h2>
+    <div class="about-body">
+      <p><em>We are parents, professionals, and believers in the circular economy.</em></p>
+      <p><em>As working parents, we wanted to give our children's outgrown clothes and toys a second life. But every resale platform seemed to require hundreds of photos, listings, and messages.</em></p>
+      <p><em>We realized we didn't have a resale problem.</em></p>
+      <p><em>We had a time problem.</em></p>
+      <p><em>So we set out to build a better way.</em></p>
+      <p class="strong">The founding team met through an innovation and entrepreneurship program at TUM, where we developed this solution for real-life pain alongside our professional careers and family lives.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ STAY IN THE LOOP (CTA) ============================ -->
+<section id="loop" class="cta">
+  <div class="wrap">
+    <div class="cta-card reveal">
+      <span class="eyebrow" style="justify-content:center;">Join the list</span>
+      <h2 style="margin-top:1rem;">Stay in the loop.</h2>
+      <p class="lede">loopox rolls out batch by batch. Joining costs nothing — there's no charge to be on the list. When the next pickup batch opens in your area, you'll be the first to hear, and early members get exclusive perks.</p>
+
+      <div class="cta-perks">
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#B8D8D8"/><path d="M8 12.5l2.5 2.5L16 9" stroke="#2E6E68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> No payment, ever, to join</span>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#FFBFA3"/><path d="M8 12.5l2.5 2.5L16 9" stroke="#FF8A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> First contacted for the next batch</span>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#FBEAD2"/><path d="M8 12.5l2.5 2.5L16 9" stroke="#C77A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Member-only perks &amp; early access</span>
+      </div>
+
+      <a class="btn btn-primary" data-cta href="#">Stay in the loop <span class="arrow">→</span></a>
+      <p class="cta-note">Takes under a minute. We'll only reach out about your pickup batch and member perks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="logo-chip"><img src="logo.png" alt="loopox — Subscription Eco-Box" /></span>
+        <p>Outgrown kids' clothes and toys, cleared in one easy loop. Donate, pass on to the next kid, or responsibly recycle — without the hassle.</p>
+      </div>
+      <div class="support">
+        <span class="label">Supported by</span>
+        <div class="support-logos">
+          <!-- TUM logo (swap src if you host your own copy) -->
+          <img src="https://upload.wikimedia.org/wikipedia/commons/c/c8/Logo_of_the_Technical_University_of_Munich.svg" alt="Technical University of Munich (TUM)" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <span class="ph" style="display:none;">TUM</span>
+          <!-- UnternehmerTUM — replace ph with the official logo <img> when you have the asset -->
+          <span class="ph">UnternehmerTUM</span>
+        </div>
+        <span class="label" style="color:#b6a99c;text-transform:none;letter-spacing:normal;font-weight:600;">loopox is supported by TUM and UnternehmerTUM.</span>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 loopox — built with care for busy parents.</span>
+      <div class="foot-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="imprint.html">Imprint</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ============================================================
+     CTA → Tally form
+     Replace the URL below with your Tally form link.
+     Every "Stay in the loop" button updates automatically.
+     ============================================================ */
+  const TALLY_URL = "https://tally.so/r/REPLACE_WITH_YOUR_FORM_ID";
+  document.querySelectorAll('[data-cta]').forEach(function (el) {
+    el.setAttribute('href', TALLY_URL);
+    el.setAttribute('target', '_blank');
+    el.setAttribute('rel', 'noopener');
+  });
+
+  /* scroll reveal */
+  const io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+</script>
+</body>
+</html>
